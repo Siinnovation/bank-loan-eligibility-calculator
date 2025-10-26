@@ -1,70 +1,105 @@
-# Getting Started with Create React App
+# Bank Loan Eligibility Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React application that helps users calculate loan payments, check eligibility, and understand their affordability for different loan products.
 
-## Available Scripts
+## What It Does
 
-In the project directory, you can run:
+This app helps users:
+- Calculate monthly loan payments
+- See a payment schedule breakdown
+- Check if they qualify for a loan
+- Understand their debt and affordability ratios
 
-### `npm start`
+## Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+# Install dependencies
+npm install
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# Run the app
+npm start
 
-### `npm test`
+# Run tests
+npm test
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Check test coverage
+npm run test:coverage
+```
 
-### `npm run build`
+The app will open at http://localhost:3000
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Main Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Product Selection
+Choose between different loan types (Personal Loan, Vehicle Finance)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2. Loan Calculator
+- Enter loan amount, term, and credit score
+- See monthly payment instantly
+- View payment breakdown for first 2 months
+- Interest rate updates automatically based on credit score
 
-### `npm run eject`
+### 3. Eligibility Check
+- Fill in personal and financial details
+- Get instant approval likelihood
+- See recommended loan amount
+- View affordability analysis
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## How Interest Rates Work
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Interest rates are calculated based on:
+- **Credit Score**: Higher score = lower rate
+- **Loan Type**: Personal loans, vehicle loans have different rates
+- **Loan Purpose**: Home improvement gets special rates
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Personal Loan Rates:**
+- Excellent (760+): 10.5%
+- Good (700-759): 12.4%
+- Fair (640-699): 12.4%
+- Poor (580-639): 17.0%
+- Very Poor (<580): 18.5%
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Example Calculation
 
-## Learn More
+**Input:**
+- Loan Amount: R 150,000
+- Loan Term: 24 months
+- Credit Score: 650
+- Loan Type: Personal Loan (Home Improvement)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Output:**
+- Interest Rate: 12.4%
+- Monthly Payment: R 7,089.07
+- Total Interest: R 20,137.68
+- Total Repayment: R 170,137.68
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
 
-### Code Splitting
+```
+src/
+├── components/       # UI components (forms, cards, etc.)
+├── context/          # State management (LoanApplicationContext)
+├── utils/            # Calculation functions
+├── hooks/            # Custom React hooks
+├── pages/            # Different pages (Dashboard, Help, etc.)
+├── api/              # Configuration files (products, validation)
+└── App.js            # Main app with routing
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Key Technologies
 
-### Analyzing the Bundle Size
+- **React 19** - UI framework
+- **React Router** - Page navigation
+- **Styled Components** - Styling
+- **React Context** - State management
+- **React Toastify** - Notifications
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Test Coverage
 
-### Making a Progressive Web App
+Current coverage: **27.85%**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Run `npm run test:coverage` to see full report.
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Version**: 1.0.0  
+**Last Updated**: October 2025
